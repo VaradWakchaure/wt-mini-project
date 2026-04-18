@@ -2,8 +2,14 @@
 require 'database.php';
 
 // Initialize setup if tables don't exist
-$check_table = $conn->query("SHOW TABLES LIKE 'books'");
-if ($check_table->num_rows == 0) {
+try {
+    $check_table = $conn->query("SHOW TABLES LIKE 'books'");
+    if (!$check_table || $check_table->num_rows == 0) {
+        header("Location: setup.php");
+        exit();
+    }
+} catch (mysqli_sql_exception $e) {
+    // Database or tables don't exist
     header("Location: setup.php");
     exit();
 }

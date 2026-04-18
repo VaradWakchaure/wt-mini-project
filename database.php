@@ -11,5 +11,9 @@ if ($conn->connect_error) {
 }
 
 // Select DB if it exists, otherwise setup.php will handle creation
-$conn->select_db($db);
+try {
+    $conn->select_db($db);
+} catch (mysqli_sql_exception $e) {
+    // Database does not exist yet, ignore the error and let setup.php handle it
+}
 ?>
